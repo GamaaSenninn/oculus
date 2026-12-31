@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="gece">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1320">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>ANIKOLYE Telefon</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/dist/face-api.js"></script>
+<style>
+:root{--fs:1;--camh:38vh;--bg:#0d1320;--pn:#151d2e;--ink:#eef0ea;--mut:#9aa6bd;--acc:#f0b84a;--ln:#26324a;--on:#111}
+[data-theme=gunduz]{--bg:#f2f0ea;--pn:#fff;--ink:#16202e;--mut:#5a6678;--acc:#0f6b64;--ln:#d9d6cc;--on:#fff}
+[data-theme=kontrast]{--bg:#000;--pn:#0a0a0a;--ink:#fff;--mut:#ddd;--acc:#ffe600;--ln:#fff;--on:#000}
+[data-theme=okyanus]{--bg:#04202e;--pn:#083349;--ink:#e6f6fb;--mut:#8fb7c6;--acc:#36d1dc;--ln:#135069;--on:#04202e}
+[data-theme=orman]{--bg:#101a14;--pn:#17261d;--ink:#eaf2e4;--mut:#9bb39f;--acc:#b6e04a;--ln:#2a4132;--on:#101a14}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(16px*var(--fs))/1.5 'Atkinson Hyperlegible',system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--ln);background:var(--pn);border-radius:10px;cursor:pointer}
+button.pri{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:700}
+button.dng{border-color:#d9534f;color:#ff8f8a}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=text],select{min-height:44px;padding:6px 10px;background:var(--bg);border:1px solid var(--ln);border-radius:10px;width:100%}
+input[type=color]{width:56px;height:44px;border:1px solid var(--ln);background:none;padding:2px;border-radius:10px}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--ln)}
+.lg{width:30px;height:30px}.logo{font-weight:700;font-size:1.3em;letter-spacing:.05em}.logo b{color:var(--acc)}
+.sp{flex:1}.pill{font-size:.85em;padding:3px 12px;border:1px solid var(--ln);border-radius:99px;color:var(--mut)}
+.stage{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.mir video{transform:scaleX(-1)}
+.hint{position:absolute;left:8px;right:8px;bottom:8px;background:#000c;color:#fff;padding:6px 10px;border-radius:8px;font-size:.9em;display:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ctl select{flex:1;min-width:140px}
+.mic{width:64px;height:64px;border-radius:50%;font-size:1.5em;padding:0}.mic.on{background:#d9534f;border-color:#d9534f;color:#fff}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln)}.row>span{flex:1}.row input[type=range]{flex:1.2;accent-color:var(--acc)}.row input[type=checkbox]{width:24px;height:24px;accent-color:var(--acc)}
+.tabs{display:flex;gap:4px;padding:6px 12px;border-bottom:1px solid var(--ln)}
+.tabs button{flex:1;border:0;background:none;border-radius:8px;color:var(--mut)}.tabs button.on{background:var(--pn);color:var(--acc);font-weight:700;box-shadow:inset 0 -3px var(--acc)}
+.tab{display:none}.tab.on{display:block}
+h2{margin:.2em 0 .5em;font-size:1.3em}h3{margin:1.2em 0 .2em;color:var(--acc);font-size:1.05em}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:12px;margin:8px 0}
+.li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--ln)}.li small,.mut{color:var(--mut)}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow:auto;margin-bottom:8px}
+.b{padding:8px 12px;border-radius:12px;max-width:88%}.b.u{align-self:flex-end;background:var(--acc);color:var(--on)}.b.a{background:var(--pn);border:1px solid var(--ln)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips button{min-height:38px;border-radius:99px;font-size:.9em}
+.th{display:flex;gap:4px;margin-top:4px}.th img{width:40px;height:40px;object-fit:cover;border-radius:8px;border:1px solid var(--ln)}
+.dots{display:flex;gap:6px;margin:8px 0}.dots i{flex:1;height:8px;border-radius:4px;background:var(--ln)}.dots i.d{background:var(--acc)}.dots i.c{background:var(--acc);opacity:.45}
+.big{font-size:1.3em;font-weight:700;margin:6px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:50;display:none}
+.pc main{display:grid;grid-template-columns:minmax(380px,46%) 1fr;gap:16px;padding:16px;height:calc(100vh - 118px)}
+.pc[data-cam=right] .cam{order:2}.pc .panel{overflow:auto;padding-right:6px}.phoneonly{display:none}
+.phone .pconly{display:none}.phone .cam{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 12px 0}
+.phone .stage{aspect-ratio:auto;height:var(--camh)}.phone .panel{padding:4px 14px 100px}
+.phone .tabs{position:fixed;bottom:0;left:0;right:0;z-index:9;background:var(--bg);border:0;border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.phone .tabs button{min-height:54px;padding:4px;font-size:.78em}.phone .ctl{justify-content:space-between}
+.dense .card,.dense .li,.dense .row{padding-top:4px;padding-bottom:4px}
+@media(max-width:860px){.pc main{display:block;height:auto}.pc .panel{overflow:visible}}
+@media(prefers-reduced-motion:no-preference){.mic.on{animation:p 1.2s infinite}@keyframes p{50%{box-shadow:0 0 0 10px #d9534f44}}}
+</style>
+</head>
+<body class="phone">
+<header>
+<svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4c3 11 17 11 20 0" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="15.5" r="4" fill="var(--acc)"/></svg>
+<span class="logo">ANI<b>KOLYE</b></span><span id="st" class="pill" role="status">Hazırlanıyor</span><span class="sp"></span>
+<button id="bInst" class="pri" style="display:none">📲 Yükle</button><button id="thm" aria-label="Temayı değiştir">◐ Tema</button>
+</header>
+<nav class="tabs" aria-label="Bölümler">
+<button data-t="live" class="on">Canlı</button><button data-t="ask">Asistan</button><button data-t="obj">Nesneler</button><button data-t="ppl">Kişiler</button><button data-t="set">Ayarlar</button>
+</nav>
+<main>
+<section class="cam">
+<div class="stage" id="stage"><video id="v" playsinline muted></video><canvas id="ov"></canvas><div class="hint" id="hint"></div></div>
+<div class="ctl">
+<button id="bStart" class="pri">📷 Kamerayı başlat</button><button id="bScan">⚡ Şimdi tara</button>
+<button id="bMic" class="mic" aria-label="Sesle sor">🎙</button><button id="bFlip" class="phoneonly">🔄 Çevir</button>
+<select id="camSel" class="pconly" aria-label="Kamera seç"></select>
+</div>
+<label class="row"><span>Otomatik tara ve kaydet</span><input type="checkbox" data-k="auto"></label>
+</section>
+<section class="panel">
+<div class="tab on" id="t-live"><h2>Canlı algılama</h2><div id="live" class="card mut">Henüz tarama yapılmadı. Kamerayı başlatın.</div></div>
+<div class="tab" id="t-ask"><h2>Sesli asistan</h2><div class="chat" id="chat" aria-live="polite"></div>
+<div class="chips" id="chips"></div><div style="display:flex;gap:8px"><input type="text" id="q" placeholder="Bir şey sorun…" aria-label="Soru"><button id="bAsk" class="pri">Sor</button></div></div>
+<div class="tab" id="t-obj"><h2>Nesne hafızası</h2><p class="mut">Canlı sekmesinde bir nesnenin yanındaki "Kaydet" ile resmiyle birlikte kaydedebilir, buradan tek tek silebilirsiniz. Veriler yalnızca bu cihazda tutulur.</p><label class="row"><span>Gördüğüm nesneleri otomatik kaydet</span><input type="checkbox" data-k="autoSave"></label><div class="ctl"><button id="bExp">⬇ Dışa aktar (.json)</button><button id="bAllO" class="dng">Hepsini sil</button></div><div id="objs"></div></div>
+<div class="tab" id="t-ppl"><h2>Kişiler</h2>
+<div class="card" id="addBox"><div class="big">Yeni kişi ekle</div>
+<input type="text" id="pName" placeholder="Kişinin adı" aria-label="Kişinin adı">
+<label class="row"><input type="checkbox" id="pOk"><span>Bu kişinin yüz verisinin kaydedilmesi için açık izin alındı.</span></label>
+<p class="mut">6 adımda farklı açı ve yüz ifadesiyle 12 örnek alınır. Örnekler arttıkça tanıma doğruluğu artar.</p>
+<button id="bEnroll" class="pri">Kaydı başlat</button></div>
+<div class="card" id="sheet" style="display:none"><div class="mut" id="enSt"></div><div class="dots" id="dots"></div><div class="big" id="enTxt"></div><div class="mut" id="enHint"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><button id="bForce">Yine de al</button><button id="bCancel" class="dng">İptal</button></div></div>
+<div id="ppl"></div></div>
+<div class="tab" id="t-set"><h2>Ayarlar</h2><div id="cfg"></div>
+<h3>Veri</h3><div class="ctl"><button id="bClrO" class="dng">Nesne kayıtlarını sil</button><button id="bClrP" class="dng">Kişi kayıtlarını sil</button></div>
+<p class="mut">ANIKOLYE tıbbi teşhis/tedavi cihazı değildir ve görme engelli bireyler için beyaz baston veya rehber köpek yerine geçmez. Tüm kayıtlar yalnızca bu tarayıcıda saklanır.</p></div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const MODE='phone',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{toast('Kayıt alanı dolu')}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TR={person:'kişi',bicycle:'bisiklet',car:'araba',motorcycle:'motosiklet',airplane:'uçak',bus:'otobüs',train:'tren',truck:'kamyon',boat:'tekne','traffic light':'trafik ışığı','fire hydrant':'yangın musluğu','stop sign':'dur levhası','parking meter':'parkmetre',bench:'bank',bird:'kuş',cat:'kedi',dog:'köpek',horse:'at',sheep:'koyun',cow:'inek',elephant:'fil',bear:'ayı',zebra:'zebra',giraffe:'zürafa',backpack:'sırt çantası',umbrella:'şemsiye',handbag:'el çantası',tie:'kravat',suitcase:'valiz',frisbee:'frizbi',skis:'kayak',snowboard:'snowboard','sports ball':'top',kite:'uçurtma','baseball bat':'beyzbol sopası','baseball glove':'beyzbol eldiveni',skateboard:'kaykay',surfboard:'sörf tahtası','tennis racket':'tenis raketi',bottle:'şişe','wine glass':'kadeh',cup:'bardak',fork:'çatal',knife:'bıçak',spoon:'kaşık',bowl:'kase',banana:'muz',apple:'elma',sandwich:'sandviç',orange:'portakal',broccoli:'brokoli',carrot:'havuç','hot dog':'sosisli',pizza:'pizza',donut:'donut',cake:'pasta',chair:'sandalye',couch:'koltuk','potted plant':'saksı bitkisi',bed:'yatak','dining table':'yemek masası',toilet:'tuvalet',tv:'televizyon',laptop:'dizüstü bilgisayar',mouse:'fare',remote:'kumanda',keyboard:'klavye','cell phone':'telefon',microwave:'mikrodalga',oven:'fırın',toaster:'tost makinesi',sink:'lavabo',refrigerator:'buzdolabı',book:'kitap',clock:'saat',vase:'vazo',scissors:'makas','teddy bear':'oyuncak ayı','hair drier':'saç kurutma makinesi',toothbrush:'diş fırçası'};
+const tr=l=>TR[l]||l,EX={neutral:'doğal',happy:'gülümsüyor',sad:'üzgün',angry:'kızgın',fearful:'korkmuş',disgusted:'tiksinmiş',surprised:'şaşkın'};
+const D={theme:'gece',accent:'',font:MODE==='phone'?1.1:1,dense:false,mirror:'auto',boxes:true,camPos:'left',camH:38,scanMs:500,auto:false,src:'cam',ipUrl:'',facing:MODE==='phone'?'environment':'user',thr:.5,autoSave:true,announce:true,voice:true,rate:1,pitch:1,cont:false};
+const S={...D,...LS('ani_s_'+MODE,{})};let people=LS('ani_people',[]),mem=LS('ani_mem',{});
+const CFG=[['Görünüm',[
+{k:'theme',l:'Tema',t:'sel',o:[['gece','Gece'],['gunduz','Gündüz'],['kontrast','Yüksek kontrast'],['okyanus','Okyanus'],['orman','Orman']]},
+{k:'accent',l:'Vurgu rengi',t:'col'},{k:'font',l:'Yazı boyutu',t:'rng',a:[.85,1.7,.05]},{k:'dense',l:'Sıkı yerleşim',t:'chk'},
+{k:'mirror',l:'Görüntüyü aynala',t:'sel',o:[['auto','Otomatik'],['on','Açık'],['off','Kapalı']]},{k:'boxes',l:'Kutuları ve isimleri göster',t:'chk'},
+{k:'camPos',l:'Kamera konumu',t:'sel',o:[['left','Solda'],['right','Sağda']],d:'pc'},{k:'camH',l:'Kamera yüksekliği',t:'rng',a:[22,60,2],d:'phone'}]],
+['Tarama ve tanıma',[{k:'scanMs',l:'Tarama aralığı (ms)',t:'rng',a:[300,3000,100]},{k:'thr',l:'Yüz eşleşme eşiği (düşük = sıkı)',t:'rng',a:[.35,.65,.01]},
+{k:'announce',l:'Tanınan kişiyi sesli duyur',t:'chk'},{k:'facing',l:'Cihaz kamerası yönü',t:'sel',o:[['user','Ön'],['environment','Arka']]},
+{k:'src',l:'Kamera kaynağı',t:'sel',o:[['cam','Cihaz kamerası'],['ip','ESP32 / IP kamera']]},{k:'ipUrl',l:'ESP32/IP anlık görüntü adresi (CORS açık olmalı)',t:'txt'}]],
+['Ses',[{k:'voice',l:'Yanıtları sesli oku',t:'chk'},{k:'rate',l:'Konuşma hızı',t:'rng',a:[.6,1.6,.1]},{k:'pitch',l:'Ses tonu',t:'rng',a:[.6,1.6,.1]},{k:'cont',l:'Sürekli dinle',t:'chk'}]]];
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600)}
+function setSt(t){$('#st').textContent=t}
+function buildCfg(){$('#cfg').innerHTML=CFG.map(([h,it])=>`<h3>${h}</h3>`+it.filter(i=>!i.d||i.d===MODE).map(i=>{const v=S[i.k];let c;
+if(i.t==='sel')c=`<select data-k="${i.k}">${i.o.map(o=>`<option value="${o[0]}"${o[0]==v?' selected':''}>${o[1]}</option>`).join('')}</select>`;
+else if(i.t==='rng')c=`<input type="range" data-k="${i.k}" min="${i.a[0]}" max="${i.a[1]}" step="${i.a[2]}" value="${v}"><b>${v}</b>`;
+else if(i.t==='chk')c=`<input type="checkbox" data-k="${i.k}"${v?' checked':''}>`;
+else if(i.t==='col')c=`<input type="color" data-k="${i.k}" value="${v||'#f0b84a'}"><button data-reset="${i.k}">Sıfırla</button>`;
+else c=`<input type="text" data-k="${i.k}" value="${esc(v)}">`;
+return `<label class="row"><span>${i.l}</span>${c}</label>`}).join('')).join('');
+$$('#cfg [data-reset]').forEach(b=>b.onclick=()=>{S[b.dataset.reset]='';SV('ani_s_'+MODE,S);apply();buildCfg()})}
+document.addEventListener('input',e=>{const k=e.target.dataset?.k;if(!k)return;const t=e.target;S[k]=t.type==='checkbox'?t.checked:t.type==='range'?+t.value:t.value;
+if(t.type==='range'&&t.nextElementSibling)t.nextElementSibling.textContent=t.value;SV('ani_s_'+MODE,S);apply();if(k==='facing'&&stream)startCam()});
+function lum(h){const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255}
+function apply(){const r=document.documentElement;r.dataset.theme=S.theme;
+if(S.accent){r.style.setProperty('--acc',S.accent);r.style.setProperty('--on',lum(S.accent)>.55?'#111':'#fff')}else{r.style.removeProperty('--acc');r.style.removeProperty('--on')}
+r.style.setProperty('--fs',S.font);r.style.setProperty('--camh',S.camH+'vh');document.body.classList.toggle('dense',S.dense);document.body.dataset.cam=S.camPos;
+$$('[data-k=auto]').forEach(c=>c.checked=S.auto);$$('[data-k=autoSave]').forEach(c=>c.checked=S.autoSave);applyMirror();autoTimer()}
+$('#thm').onclick=()=>{const o=['gece','gunduz','kontrast','okyanus','orman'];S.theme=o[(o.indexOf(S.theme)+1)%o.length];SV('ani_s_'+MODE,S);apply();buildCfg();toast('Tema: '+S.theme)};
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+b.dataset.t))});
+/* kamera */
+const v=$('#v'),cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});let stream,facing='user',faceOK=false,od=null,busy=false,last=null,en=null,tmr;
+const mirrored=()=>S.src==='cam'&&(S.mirror==='auto'?facing!=='environment':S.mirror==='on');
+const applyMirror=()=>$('#stage').classList.toggle('mir',mirrored());
+async function startCam(){stopCam();if(S.src==='ip'){if(!S.ipUrl)return toast('Ayarlardan ESP32/IP adresini girin');$('#bStart').textContent='⏹ Durdur';stream={ip:1,getTracks:()=>[]};autoTimer();return scan()}
+try{const id=$('#camSel').value,mob=MODE==='phone';stream=await navigator.mediaDevices.getUserMedia({video:(id&&!mob)?{deviceId:{exact:id}}:{facingMode:S.facing,width:{ideal:1280},height:{ideal:720}},audio:false});
+v.srcObject=stream;await v.play();facing=stream.getVideoTracks()[0].getSettings().facingMode||'user';$('#bStart').textContent='⏹ Durdur';applyMirror();listCams();setSt(faceOK?'Hazır':'Modeller yükleniyor');autoTimer();scan()}
+catch(e){toast('Kamera açılamadı: izin verin ve sayfayı HTTPS üzerinden açın')}}
+function stopCam(){stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;$('#bStart').textContent='📷 Kamerayı başlat';last=null;$('#ov').getContext('2d').clearRect(0,0,9999,9999)}
+async function listCams(){try{const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='videoinput'),s=$('#camSel'),cur=s.value;s.innerHTML=d.map((x,i)=>`<option value="${x.deviceId}">${esc(x.label||'Kamera '+(i+1))}</option>`).join('');if(cur)s.value=cur}catch{}}
+$('#camSel').onchange=()=>stream&&startCam();
+$('#bStart').onclick=()=>stream?stopCam():startCam();$('#bFlip').onclick=()=>{S.facing=S.facing==='user'?'environment':'user';SV('ani_s_'+MODE,S);buildCfg();stream&&startCam()};
+function grab(){if(S.src==='ip')return new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>{cv.width=i.naturalWidth;cv.height=i.naturalHeight;cx.drawImage(i,0,0);v.poster=cv.toDataURL('image/jpeg',.6);ok(cv)};i.onerror=no;i.src=S.ipUrl+(S.ipUrl.includes('?')?'&':'?')+'t='+Date.now()});
+if(!stream||!v.videoWidth)return null;cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);return cv}
+/* modeller */
+async function loadModels(){const M='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/model/';
+try{await Promise.all(['tinyFaceDetector','faceLandmark68Net','faceRecognitionNet','faceExpressionNet'].map(n=>faceapi.nets[n].loadFromUri(M)));faceOK=true;setSt('Yüz modeli hazır')}catch(e){setSt('Yüz modeli yüklenemedi (internet?)')}
+try{const B='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/',{ObjectDetector,FilesetResolver}=await import(B+'vision_bundle.mjs'),fs=await FilesetResolver.forVisionTasks(B+'wasm'),p='https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite';
+const mk=d=>ObjectDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:p,delegate:d},scoreThreshold:.45,maxResults:8,runningMode:'IMAGE'});
+try{od=await mk('GPU')}catch{od=await mk('CPU')}setSt('Hazır')}catch(e){setSt('Nesne modeli yüklenemedi')}}
+/* tarama */
+const TO=()=>new faceapi.TinyFaceDetectorOptions({inputSize:416,scoreThreshold:.5});
+function match(d){let best=null,second=9;for(const p of people){const ds=p.samples.map(s=>{let q=0;for(let i=0;i<128;i++){const x=s.d[i]-d[i];q+=x*x}return Math.sqrt(q)}).sort((a,b)=>a-b),sc=ds.slice(0,3).reduce((a,b)=>a+b,0)/Math.min(3,ds.length);
+if(!best||sc<best.sc){if(best)second=best.sc;best={p,sc}}else if(sc<second)second=sc}
+if(best&&best.sc<S.thr&&second-best.sc>=.04||best&&best.sc<S.thr&&second===9)return{name:best.p.name,sc:best.sc};return{name:null,sc:best?best.sc:null}}
+let hold=0;document.addEventListener('pointerdown',e=>{if(e.target.closest('#live,#objs'))hold=Date.now()+1500});
+async function scan(){if(busy||en||Date.now()<hold)return;busy=true;try{const f=await grab();if(!f)return;
+const objs=od?od.detect(f).detections.map(d=>({l:d.categories[0].categoryName,s:d.categories[0].score,b:d.boundingBox})):[];let faces=[];
+if(faceOK)faces=(await faceapi.detectAllFaces(f,TO()).withFaceLandmarks().withFaceExpressions().withFaceDescriptors()).map(r=>{const m=people.length?match(r.descriptor):{name:null},e=Object.entries(r.expressions).sort((a,b)=>b[1]-a[1])[0][0];return{b:r.detection.box,name:m.name,sc:m.sc,ex:e}});
+last={objs,faces,W:f.width,H:f.height,t:Date.now()};remember();draw();render();announce();setSt('Tarandı '+new Date().toLocaleTimeString('tr-TR'))}catch(e){setSt('Tarama hatası')}finally{busy=false}}
+function autoTimer(){clearTimeout(tmr);if(!S.auto||!stream)return;(async function lp(){await scan();tmr=setTimeout(lp,S.scanMs)})()}
+$('#bScan').onclick=()=>stream?scan():toast('Önce kamerayı başlatın');
+function pct(sc){return Math.max(5,Math.min(99,Math.round(100-(sc-.2)*(40/(S.thr-.2)))))}
+function draw(){const o=$('#ov'),{W,H}=last,g=o.getContext('2d');o.width=W;o.height=H;g.clearRect(0,0,W,H);if(!S.boxes)return;const m=mirrored(),fz=Math.max(14,W/40),acc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#f0b84a';g.lineWidth=Math.max(2,W/300);g.font=`700 ${fz}px sans-serif`;
+const bx=(x,y,w,h,t,c)=>{if(m)x=W-x-w;g.strokeStyle=c;g.strokeRect(x,y,w,h);const tw=g.measureText(t).width+12,th=fz+10,ty=y-th<0?y:y-th;g.fillStyle=c;g.fillRect(x,ty,tw,th);g.fillStyle='#000';g.fillText(t,x+6,ty+fz+1)};
+last.objs.filter(o=>!(o.l==='person'&&last.faces.length)).forEach(o=>bx(o.b.originX,o.b.originY,o.b.width,o.b.height,tr(o.l),'#8ab4ff'));
+last.faces.forEach(f=>bx(f.b.x,f.b.y,f.b.width,f.b.height,(f.name?f.name+' %'+pct(f.sc):'Tanınmayan kişi')+' · '+EX[f.ex],acc))}
+const where=(b,W)=>{let c=(b.originX+b.width/2)/W;if(mirrored())c=1-c;return c<.35?'solunuzda':c>.65?'sağınızda':'önünüzde'};
+const dist=(b,W,H)=>{const a=b.width*b.height/(W*H);return a>.25?'çok yakın':a>.07?'yakın':'uzakta'};
+function ago(t){const s=(Date.now()-t)/1e3;return s<10?'az önce':s<60?Math.round(s)+' saniye önce':s<3600?Math.round(s/60)+' dakika önce':s<86400?Math.round(s/3600)+' saat önce':Math.round(s/86400)+' gün önce'}
+function remember(){if(!S.autoSave)return;const now=Date.now();last.objs.forEach(o=>{if(o.l==='person')return;const m=mem[o.l]||{n:0};mem[o.l]={...m,t:now,n:m.n+1,p:where(o.b,last.W)}});
+last.faces.forEach(f=>{if(f.name)mem['kişi:'+f.name]={t:now,n:(mem['kişi:'+f.name]?.n||0)+1,p:'önünüzde'}});SV('ani_mem',mem);renderObjs()}
+function describe(){if(!last)return 'Henüz görüntü alamadım. Kamerayı başlatın.';const p=[];
+last.faces.forEach(f=>p.push(`${f.name||'Tanınmayan bir kişi'} ${EX[f.ex]}`));const g={};
+last.objs.filter(o=>!(o.l==='person'&&last.faces.length)).forEach(o=>{const k=`${where(o.b,last.W)} ${dist(o.b,last.W,last.H)} ${tr(o.l)}`;g[k]=(g[k]||0)+1});
+Object.entries(g).forEach(([k,n])=>p.push(n>1?`${k} (${n} adet)`:k));return p.length?'Gördüklerim: '+p.join(', ')+'.':'Belirgin bir şey göremiyorum.'}
+function who(){if(!last||!last.faces.length)return 'Şu an yüz göremiyorum.';return last.faces.map(f=>f.name?`${f.name}, ${EX[f.ex]}, güven yüzde ${pct(f.sc)}`:'Tanınmayan bir kişi').join('. ')+'.'}
+function lastSeen(){const e=Object.entries(mem).sort((a,b)=>b[1].t-a[1].t)[0];return e?`En son ${tr(e[0])} gördüm, ${ago(e[1].t)}, ${e[1].p}.`:'Henüz kayıtlı bir nesne yok.'}
+function find(q){const e=Object.entries(mem).find(([k])=>{const n=tr(k).toLowerCase('tr');return q.includes(n.slice(0,Math.max(4,n.length-2)))});return e?`${tr(e[0])} en son ${ago(e[1].t)}, ${e[1].p} görüldü.`:'Bunu henüz görmedim.'}
+async function ask(q){q=q.trim();if(!q)return;bub('u',q);const l=q.toLocaleLowerCase('tr');if(stream)await scan();let a;
+if(/önümde|ne var|çevrede/.test(l))a=describe();else if(/\bkim\b|kimi/.test(l))a=who();else if(/en son/.test(l))a=lastSeen();else if(/nerede|gördün|gördüm|buldun/.test(l))a=find(l);
+else a='Şunları sorabilirsiniz: önümde ne var, bu kişi kim, telefonumu nerede gördün, en son ne gördün.';bub('a',a);say(a)}
+function bub(c,t){const e=document.createElement('div');e.className='b '+c;e.textContent=t;$('#chat').append(e);e.scrollIntoView({block:'nearest'})}
+function say(t){if(!S.voice||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=S.rate;u.pitch=S.pitch;const vo=speechSynthesis.getVoices().find(x=>x.lang.startsWith('tr'));if(vo)u.voice=vo;speechSynthesis.speak(u)}
+const said={};function announce(){if(!S.announce||en)return;last.faces.forEach(f=>{if(f.name&&(!said[f.name]||Date.now()-said[f.name]>25e3)){said[f.name]=Date.now();say(f.name+' '+where({originX:f.b.x,width:f.b.width},last.W)+'.');navigator.vibrate?.(60)}})}
+$('#chips').innerHTML=['Önümde ne var?','Bu kişi kim?','Telefonumu nerede gördün?','En son ne gördün?'].map(t=>`<button>${t}</button>`).join('');
+$$('#chips button').forEach(b=>b.onclick=()=>ask(b.textContent));$('#bAsk').onclick=()=>{ask($('#q').value);$('#q').value=''};$('#q').onkeydown=e=>e.key==='Enter'&&$('#bAsk').click();
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec,micOn=false;
+function listen(){if(!SR)return toast('Ses tanıma için Chrome veya Edge kullanın');micOn=true;$('#bMic').classList.add('on');rec=new SR();rec.lang='tr-TR';rec.onresult=e=>ask(e.results[0][0].transcript);
+rec.onend=()=>{if(S.cont&&micOn)try{rec.start()}catch{}else{micOn=false;$('#bMic').classList.remove('on')}};rec.onerror=()=>{micOn=false;$('#bMic').classList.remove('on')};speechSynthesis?.cancel();rec.start()}
+$('#bMic').onclick=()=>{if(micOn){micOn=false;rec?.stop();$('#bMic').classList.remove('on')}else{$$('.tabs button')[1].click();listen()}};
+function render(){const L=[];last.faces.forEach(f=>L.push(`<div class="li"><span><b>${f.name?esc(f.name):'Tanınmayan kişi'}</b> <small>${EX[f.ex]}${f.name?' · güven %'+pct(f.sc):''}</small></span></div>`));
+last.objs.forEach((o,i)=>{if(o.l==='person'&&last.faces.length)return;L.push(`<div class="li"><span><b>${tr(o.l)}</b> <small>${where(o.b,last.W)} · ${dist(o.b,last.W,last.H)} · %${Math.round(o.s*100)}</small></span><button data-sv="${i}">Kaydet</button></div>`)});
+$('#live').className='card';$('#live').innerHTML=L.join('')||'<span class="mut">Belirgin bir şey algılanmadı.</span>'}
+function renderObjs(){const e=Object.entries(mem).sort((a,b)=>b[1].t-a[1].t);$('#objs').innerHTML=e.length?e.map(([k,m])=>`<div class="li">${m.img?`<img src="${m.img}" alt="" style="width:48px;height:48px;border-radius:8px;object-fit:cover">`:''}<span style="flex:1"><b>${esc(tr(k))}</b>${m.pin?' <small>📌 kaydedildi</small>':''}<br><small>${ago(m.t)} · ${m.p} · ${m.n}×</small></span><button class="dng" data-rm="${esc(k)}" aria-label="${esc(tr(k))} kaydını sil">Sil</button></div>`).join(''):'<div class="card mut">Henüz nesne kaydı yok.</div>'}
+/* kişi ekleme: 6 adım, farklı açı + ifade */
+const ST=[['Karşıya bakın, doğal bir yüz ifadesi',(y,e)=>Math.abs(y)<.07&&e.neutral>.5],['Yüzü ekranın sağına doğru çevirin',y=>y>.12],['Yüzü ekranın soluna doğru çevirin',y=>y<-.12],
+['Sağa dönük, gülümseyin',(y,e)=>y>.06&&e.happy>.6],['Sola dönük, şaşırın: gözleri ve ağzı açın',(y,e,m)=>y<-.06&&(e.surprised>.35||m>.14)],['Karşıya bakıp kaşlarınızı çatın, ciddi görünün',(y,e)=>Math.abs(y)<.13&&e.happy<.3&&e.neutral<.8]];
+function startEnroll(pid){const p=pid?people.find(x=>x.id===pid):null,name=p?p.name:$('#pName').value.trim();
+if(!name)return toast('Önce kişinin adını yazın');if(!p&&!$('#pOk').checked)return toast('Açık izin kutusunu işaretleyin');if(!faceOK)return toast('Yüz modeli henüz yüklenmedi');
+if(!stream)return startCam().then(()=>stream&&startEnroll(pid));
+en={pid:p?.id,name,i:0,n:0,hold:0,t0:Date.now(),force:false,samples:[]};$('#addBox').style.display='none';$('#sheet').style.display='block';stepUI();enLoop()}
+function stepUI(){$('#enSt').textContent=`${en.name} · Adım ${en.i+1}/6`;$('#dots').innerHTML=ST.map((_,k)=>`<i class="${k<en.i?'d':k===en.i?'c':''}"></i>`).join('');$('#enTxt').textContent=ST[en.i][0];$('#enHint').textContent='Yüz aranıyor…';en.t0=Date.now();say(ST[en.i][0])}
+async function enLoop(){if(!en)return;try{const f=grab();const r=f&&await faceapi.detectSingleFace(f,new faceapi.TinyFaceDetectorOptions({inputSize:416,scoreThreshold:.55})).withFaceLandmarks().withFaceExpressions().withFaceDescriptor();
+if(en&&r){const p=r.landmarks.positions;let y=(p[30].x-(p[0].x+p[16].x)/2)/(p[16].x-p[0].x);if(mirrored())y=-y;const mo=(p[66].y-p[62].y)/(p[8].y-p[27].y),big=r.detection.box.width>f.width*.12,rel=Date.now()-en.t0>9000,ok=big&&(ST[en.i][1](y,r.expressions,mo)||rel);
+en.hold=ok||en.force?en.hold+1:0;$('#enHint').textContent=!big?'Biraz yaklaşın':ok?'Tamam, sabit kalın…':rel?'':'Yüz bulundu, adımdaki hareketi yapın';if(en.hold>=3||en.force)shoot(f,r)}else if(en){en.hold=0;$('#enHint').textContent='Yüz aranıyor…'}}catch(e){}
+if(en)setTimeout(enLoop,200)}
+function shoot(f,r){const b=r.detection.box,t=document.createElement('canvas');t.width=t.height=72;const s=Math.max(b.width,b.height)*1.25;t.getContext('2d').drawImage(f,b.x+b.width/2-s/2,b.y+b.height/2-s/2,s,s,0,0,72,72);
+en.samples.push({s:en.i,d:Array.from(r.descriptor,x=>+x.toFixed(4)),t:en.n?null:t.toDataURL('image/jpeg',.6)});en.hold=0;en.force=false;en.n++;navigator.vibrate?.(40);
+if(en.n>=2){en.n=0;en.i++;if(en.i>=ST.length)return finish();stepUI()}}
+function finish(){const e=en;en=null;let p=e.pid&&people.find(x=>x.id===e.pid);if(p)p.samples.push(...e.samples);else people.push({id:Date.now(),name:e.name,samples:e.samples});SV('ani_people',people);
+$('#sheet').style.display='none';$('#addBox').style.display='block';$('#pName').value='';$('#pOk').checked=false;renderPeople();toast(e.name+' kaydedildi ('+e.samples.length+' örnek)');say(e.name+' kaydedildi.')}
+$('#bEnroll').onclick=()=>startEnroll();$('#bForce').onclick=()=>en&&(en.force=true);$('#bCancel').onclick=()=>{en=null;$('#sheet').style.display='none';$('#addBox').style.display='block'};
+function renderPeople(){$('#ppl').innerHTML=people.length?people.map(p=>`<div class="card"><div class="li" style="border:0"><span><b>${esc(p.name)}</b><br><small>${p.samples.length} örnek</small></span><span><button data-add="${p.id}">Örnek ekle</button> <button class="dng" data-del="${p.id}">Sil</button></span></div><div class="th">${p.samples.filter(s=>s.t).slice(0,6).map(s=>`<img src="${s.t}" alt="">`).join('')}</div></div>`).join(''):'<div class="card mut">Henüz kayıtlı kişi yok.</div>';
+$$('[data-add]').forEach(b=>b.onclick=()=>startEnroll(+b.dataset.add));$$('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Bu kişi silinsin mi?')){people=people.filter(p=>p.id!==+b.dataset.del);SV('ani_people',people);renderPeople()}})}
+$('#bClrP').onclick=()=>{if(confirm('Tüm kişi kayıtları silinsin mi?')){people=[];SV('ani_people',people);renderPeople()}};
+function saveObj(i){const o=last.objs[i];if(!o)return;const b=o.b,t=document.createElement('canvas');t.width=t.height=72;const z=Math.max(b.width,b.height)*1.1;t.getContext('2d').drawImage(cv,b.originX+b.width/2-z/2,b.originY+b.height/2-z/2,z,z,0,0,72,72);
+const m=mem[o.l]||{n:0};mem[o.l]={...m,t:Date.now(),n:m.n+1,p:where(o.b,last.W),img:t.toDataURL('image/jpeg',.6),pin:1};SV('ani_mem',mem);renderObjs();navigator.vibrate?.(40);toast(tr(o.l)+' kaydedildi');say(tr(o.l)+' kaydedildi.')}
+document.addEventListener('click',e=>{const r=e.target.closest('[data-rm]'),s=e.target.closest('[data-sv]');if(r){delete mem[r.dataset.rm];SV('ani_mem',mem);renderObjs();toast('Silindi')}if(s&&last)saveObj(+s.dataset.sv)});
+$('#bAllO').onclick=$('#bClrO').onclick=()=>{if(confirm('Tüm nesne kayıtları silinsin mi?')){mem={};SV('ani_mem',mem);renderObjs()}};
+$('#bExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(mem,null,1)],{type:'application/json'}));a.download='anikolye-nesneler.json';a.click();toast('Dosya indirildi')};
+let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#bInst').style.display='inline-block'});$('#bInst').onclick=async()=>{ip?.prompt();ip=null;$('#bInst').style.display='none'};
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('keydown',e=>{if(MODE!=='pc'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();$('#bScan').click()}if(e.key==='m')$('#bMic').click()});
+buildCfg();apply();renderPeople();renderObjs();bub('a','Merhaba, ben ANIKOLYE. Kamerayı başlatıp "Önümde ne var?" diye sorabilirsiniz.');loadModels();
+</script>
+</body>
+</html>
